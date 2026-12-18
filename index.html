@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es-NI">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registro oficial de participantes para la Jornada de Reconocimiento Laboral 2026 — Alcaldía de Managua.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Jornada de Reconocimiento Laboral 2026 | Registro</title>
+
+  <!-- Tipografía institucional Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos principales -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Enlace de accesibilidad para saltar al formulario -->
+
+  <!-- Encabezado institucional -->
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <div class="brand-group" aria-label="Identidad institucional">
+        <img
+          src="img/LOGO ALCALDIA DE MANAGUA-02.png"
+          alt="Alcaldía de Managua"
+          class="brand-logo brand-logo--left"
+        >
+
+        <div class="brand-title-wrap">
+          <span class="brand-title">Dirección Específica de Urbanismo</span>
+        </div>
+
+        <img
+          src="img/3 (1) (4).png"
+          alt="Emblema institucional de Urbanismo"
+          class="brand-logo brand-logo--right"
+        >
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada principal (Hero) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Edición 2026 · Alcaldía de Managua</p>
+          <h1 id="hero-title" class="hero-title">Jornada de Reconocimiento Laboral 2026</h1>
+          <p class="hero-lead">
+            Reconocemos el compromiso, la dedicación y el esfuerzo de quienes contribuyen cada día al desarrollo de nuestra institución.
+          </p>
+          <div class="hero-actions">
+            <a href="#registro" class="btn btn-primary">REGISTRARME</a>
+          </div>
+        </div>
+
+        <aside class="hero-visual" aria-label="Emblema de la jornada">
+          <div class="emblem-card">
+            <span class="emblem-year">2026</span>
+            <span class="emblem-divider" aria-hidden="true"></span>
+            <p class="emblem-caption">Mérito, vocación de servicio y trabajo en equipo</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sección de registro -->
+    <section class="registration-section" id="registro" aria-labelledby="form-title">
+      <div class="container">
+        <div class="form-card">
+          <div class="form-card-header">
+            <p class="section-tag">Registro de asistencia</p>
+            <h2 id="form-title" class="section-title">Completa tus datos de participación</h2>
+            <p class="section-subtitle">
+              Todos los campos son obligatorios. La información se empleará exclusivamente para la organización y control de asistencia del evento.
+            </p>
+          </div>
+
+          <!-- Formulario personalizado -->
+          <form id="registro-form" class="registro-form" novalidate>
+            <!-- 1. Nombre completo -->
+            <div class="form-group form-group--full">
+              <label for="nombre" class="form-label">Nombre completo</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                class="form-control"
+                placeholder="Ej. María Elena López Mendoza"
+                autocomplete="name"
+                required
+                aria-describedby="error-nombre"
+              >
+              <span id="error-nombre" class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- 2. Cédula y 3. Celular -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cedula" class="form-label">Cédula de identidad</label>
+                <input
+                  type="text"
+                  id="cedula"
+                  name="cedula"
+                  class="form-control"
+                  placeholder="001-010190-0001A"
+                  inputmode="text"
+                  maxlength="16"
+                  autocomplete="off"
+                  required
+                  aria-describedby="hint-cedula error-cedula"
+                >
+                <small id="hint-cedula" class="field-hint">Formato nicaragüense: 000-000000-0000X</small>
+                <span id="error-cedula" class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="celular" class="form-label">Celular</label>
+                <input
+                  type="tel"
+                  id="celular"
+                  name="celular"
+                  class="form-control"
+                  placeholder="8888-8888"
+                  inputmode="tel"
+                  maxlength="9"
+                  autocomplete="tel-national"
+                  required
+                  aria-describedby="hint-celular error-celular"
+                >
+                <small id="hint-celular" class="field-hint">8 dígitos en Nicaragua (ej. 8888-8888)</small>
+                <span id="error-celular" class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <!-- 4. Departamento (respuesta corta en Google Forms) -->
+            <div class="form-group form-group--full">
+              <label for="departamento" class="form-label">Departamento</label>
+              <input
+                type="text"
+                id="departamento"
+                name="departamento"
+                class="form-control"
+                placeholder="Ej. Dirección Específica de Urbanismo"
+                autocomplete="organization-title"
+                required
+                aria-describedby="error-departamento"
+              >
+              <span id="error-departamento" class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- 5. Cargo -->
+            <div class="form-group form-group--full">
+              <label for="cargo" class="form-label">Cargo</label>
+              <input
+                type="text"
+                id="cargo"
+                name="cargo"
+                class="form-control"
+                placeholder="Ej. Analista de soporte / Especialista técnico"
+                autocomplete="organization-title"
+                required
+                aria-describedby="error-cargo"
+              >
+              <span id="error-cargo" class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Mensaje general de error de envío (no expone detalles sensibles) -->
+            <div id="form-status" class="form-status" role="alert" aria-live="polite" hidden></div>
+
+            <!-- Botón de envío -->
+            <div class="form-actions">
+              <button type="submit" id="btn-enviar" class="btn btn-submit">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Confirmar registro</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Estado de confirmación visual tras envío verificado -->
+          <div id="confirmacion-estado" class="confirmation-panel" role="status" aria-live="polite" hidden>
+            <div class="confirmation-icon" aria-hidden="true">✓</div>
+            <h2 class="confirmation-title">
+              ¡Registro completado! Gracias por formar parte de la Jornada de Reconocimiento Laboral 2026.
+            </h2>
+            <p class="confirmation-text">
+              Tu asistencia ha sido registrada correctamente en el sistema institucional.
+            </p>
+            <button type="button" id="btn-nuevo-registro" class="btn btn-secondary">
+              Registrar otro participante
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Alcaldía de Managua · Jornada de Reconocimiento Laboral 2026</p>
+      <p class="footer-privacy">
+        Aviso de privacidad: Los datos de cédula y celular se resguardan bajo control de acceso autorizado y no se muestran públicamente.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lógica de validación e integración -->
+  <script src="js/app.js" defer></script>
+</body>
+</html>

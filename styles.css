@@ -1,0 +1,668 @@
+/* =========================================================
+   JORNADA DE RECONOCIMIENTO LABORAL 2026
+   Hoja de estilos institucional (Mobile-First / Responsive)
+   ========================================================= */
+
+:root {
+  /* Paleta institucional */
+  --color-primary: #143252;
+  --color-primary-dark: #0d2238;
+  --color-secondary: #2c5278;
+  --color-accent: #c5a059;
+  --color-accent-light: #e6d3ab;
+
+  /* Neutros y superficies */
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-border: #d8dee6;
+  --color-border-focus: #c5a059;
+
+  /* Textos */
+  --color-text: #2d3748;
+  --color-text-muted: #5a6778;
+  --color-text-light: #f1f5f9;
+
+  /* Estados */
+  --color-success: #1e7e5a;
+  --color-success-bg: #edf7f3;
+  --color-error: #b91c1c;
+  --color-error-bg: #fef2f2;
+
+  /* Tipografía y escala */
+  --font-main: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Sombras */
+  --shadow-card: 0 20px 45px rgba(13, 34, 56, 0.08), 0 4px 12px rgba(13, 34, 56, 0.04);
+  --shadow-btn: 0 8px 20px rgba(20, 50, 82, 0.22);
+  --transition: 0.25s ease;
+}
+
+/* Reset y base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Accesibilidad: enlace de salto */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Contenedor principal */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* =========================================================
+   HEADER INSTITUCIONAL (COMPACTO, EQUILIBRADO Y SIN HUECOS)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 2px solid var(--color-accent);
+  box-shadow: 0 4px 18px rgba(13, 34, 56, 0.06);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 1.25rem;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.brand-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.brand-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0 0.75rem;
+  border-left: 1px solid rgba(20, 50, 82, 0.14);
+  border-right: 1px solid rgba(20, 50, 82, 0.14);
+}
+
+.brand-title {
+  display: block;
+  font-size: clamp(0.78rem, 1.35vw, 0.96rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.brand-logo {
+  height: 48px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-logo--right {
+  height: 50px;
+  max-width: 72px;
+}
+
+.header-nav {
+  display: none;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(20, 50, 82, 0.22);
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* =========================================================
+   PORTADA PRINCIPAL (HERO)
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+  padding: 4rem 0 6.5rem;
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image:
+    radial-gradient(circle at 20% 20%, var(--color-accent) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, var(--color-accent) 1px, transparent 1px);
+  background-size: 42px 42px;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-light);
+  margin-bottom: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 400;
+  color: rgba(241, 245, 249, 0.9);
+  max-width: 580px;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Emblema lateral elegante */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.emblem-card {
+  width: 100%;
+  max-width: 300px;
+  padding: 2.5rem 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+.emblem-year {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-accent-light);
+  letter-spacing: 0.04em;
+}
+
+.emblem-divider {
+  display: block;
+  width: 56px;
+  height: 2px;
+  background-color: var(--color-accent);
+  margin: 1.15rem auto;
+}
+
+.emblem-caption {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 2rem;
+  cursor: pointer;
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-primary-dark);
+  box-shadow: 0 8px 20px rgba(197, 160, 89, 0.28);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: #d4b26f;
+  transform: translateY(-2px);
+}
+
+.btn-submit {
+  width: 100%;
+  background-color: var(--color-primary);
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+  padding: 1rem 2rem;
+}
+
+.btn-submit:hover:not(:disabled),
+.btn-submit:focus-visible:not(:disabled) {
+  background-color: var(--color-secondary);
+  transform: translateY(-1px);
+}
+
+.btn-submit:disabled {
+  opacity: 0.78;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  padding: 0.8rem 1.6rem;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Indicador de carga en botón */
+.btn-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+.btn-submit.is-loading .btn-spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   SECCIÓN Y TARJETA DE REGISTRO
+   ========================================================= */
+.registration-section {
+  position: relative;
+  z-index: 2;
+  margin-top: -4rem;
+  padding-bottom: 4.5rem;
+  flex: 1;
+}
+
+.form-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border-top: 4px solid var(--color-accent);
+  padding: 2rem 1.35rem;
+}
+
+.form-card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.section-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.65rem;
+}
+
+.section-subtitle {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Estructura del formulario */
+.registro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.form-control {
+  width: 100%;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: #fff;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.95rem;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+  appearance: none;
+}
+
+.form-control::placeholder {
+  color: #9aa5b4;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23143252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+  background-size: 16px;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+/* Estados de validación */
+.form-control.is-invalid {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.form-control.is-valid {
+  border-color: var(--color-success);
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.field-error {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-error);
+  min-height: 1.1em;
+}
+
+/* Aviso general del formulario */
+.form-status {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.form-status.is-error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid rgba(185, 28, 28, 0.25);
+}
+
+.form-actions {
+  margin-top: 0.5rem;
+}
+
+/* =========================================================
+   CONFIRMACIÓN DE ÉXITO
+   ========================================================= */
+.confirmation-panel {
+  text-align: center;
+  padding: 2rem 1rem;
+  animation: fadeInUp 0.4s ease;
+}
+
+.confirmation-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 2px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.confirmation-title {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+  line-height: 1.35;
+}
+
+.confirmation-text {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  max-width: 460px;
+  margin: 0 auto 1.75rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  background-color: var(--color-primary-dark);
+  color: rgba(241, 245, 249, 0.85);
+  padding: 2rem 0;
+  text-align: center;
+  border-top: 2px solid var(--color-accent);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer-brand {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer-privacy {
+  font-size: 0.8rem;
+  color: rgba(241, 245, 249, 0.68);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   BREAKPOINTS RESPONSIVE
+   ========================================================= */
+@media (max-width: 767px) {
+  .brand-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .brand-logo {
+    height: 38px;
+    max-width: 130px;
+  }
+
+  .brand-logo--right {
+    height: 40px;
+    max-width: 56px;
+  }
+
+  .brand-title-wrap {
+    order: 3;
+    flex-basis: 100%;
+    border: none;
+    border-top: 1px solid rgba(197, 160, 89, 0.25);
+    padding: 0.35rem 0 0;
+  }
+
+  .brand-title {
+    white-space: normal;
+    font-size: 0.76rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .form-card {
+    padding: 2.75rem 2.5rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .header-nav {
+    display: block;
+  }
+
+  .hero {
+    padding: 5rem 0 7.5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 3rem;
+  }
+}
